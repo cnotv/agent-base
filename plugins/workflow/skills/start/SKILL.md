@@ -51,6 +51,8 @@ When a request fits two workflows, pick the one whose verification is stricter: 
   descriptions say they apply.
 - The pull request carries one screenshot and one GIF when anything visible changed (see
   `open-pr`).
+- The pull request always carries a manual test the reviewer can run as a proof of concept (see
+  `open-pr`).
 
 ## Definition of done
 

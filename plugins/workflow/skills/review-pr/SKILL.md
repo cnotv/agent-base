@@ -107,9 +107,19 @@ control a user can set it with. A finding that would override something a user c
 owner, so report it as a question, never as a defect. Hand only findings that survive this to a
 cheaper agent, with the files and the checks named (see `split`, "Briefing a cheaper agent").
 
+## Check the manual test
+
+A review always gives the owner a way to try the change as a proof of concept. Read the pull
+request's `## Manual test` section against the diff: does its address resolve, do the steps reach
+the changed behaviour, and would the expected result differ without the change? When the section
+is missing or falls short, say so and write the steps that would work into the comment, naming
+what is needed first (a preview, or a proof-of-concept build, as `open-pr` describes). The review
+still changes nothing itself.
+
 ## 5. Comment on the pull request
 
-Write the two reports under `## Standards` and `## Spec`, as returned or lightly cleaned. Do
+Write the two reports under `## Standards` and `## Spec`, as returned or lightly cleaned, then
+`## Manual test` with the steps to try and anything wrong with the pull request's own. Do
 not merge or rerank findings across the axes. End with one line: the number of findings per
 axis and the worst one within each. Name the commit reviewed (`headRefOid`) so a later push is
 visibly not covered. Check the comment for session, project or thread links and ids before posting, as `open-pr`
@@ -121,5 +131,5 @@ gh pr comment <number> --body-file <file>
 
 ## Definition of done
 
-One comment on the pull request carries both axes (or says why Spec was skipped) for a named
-commit, and the repository and the pull request are otherwise exactly as the review found them.
+One comment on the pull request carries both axes (or says why Spec was skipped) and the manual
+test for a named commit, and the repository and the pull request are otherwise exactly as the review found them.

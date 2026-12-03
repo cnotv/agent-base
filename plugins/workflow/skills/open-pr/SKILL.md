@@ -6,7 +6,7 @@ description: >-
   ready. Also when explicitly asked to open, raise, create, submit or update one: "open the
   PR", "raise a PR", "make a pull request", "push this up", "update the PR description".
   Covers the issue the PR closes, targeting the default branch, rebasing onto main,
-  force-pushing safely, the PR body, the preview screenshot and GIF, keeping the description
+  force-pushing safely, the PR body, the manual test, the preview screenshot and GIF, keeping the description
   current, watching the check gates to green, and the abstraction review that closes out the
   work.
 ---
@@ -155,10 +155,37 @@ then.
   as the audio sources that started, and does not imply the GIF shows sound.
 - Show the **before** as well when the change alters something that already existed.
 - **Marking ready is gated on these.** Before `gh pr ready`, read the body back and confirm it
-  holds the screenshot, the GIF and the full preview URL with the route. Missing any of
+  holds the Manual test section, the screenshot, the GIF and the full preview URL with the route. Missing any of
   them, the pull request stays a draft until you add them, in the same turn. This is a
   checklist item, not something the user should have to ask for, and never something you
   ask the user about.
+
+## The manual test
+
+Every pull request body has a `## Manual test` section, so whoever reviews it can try the change
+by hand as a proof of concept, without reading the diff first:
+
+- **Where**: the full URL of the preview, route included, or the exact commands that start it.
+- **Setup**: anything that decides the result, such as the device, a fresh private tab, stored
+  settings or sample input.
+- **Steps**: numbered, each one action, using the labels the screen shows.
+- **Expected**: what the reviewer sees or hears, and what it looked like before.
+- **Not tried**: real devices or browsers that were only emulated or not run at all.
+
+Run the steps yourself against that URL before listing them. A step that cannot be triggered by
+hand (a race, a fault only some devices have) needs something the reviewer can switch on to
+force it, or a before and after address that shows the difference; "it works on both" is a
+test that proves nothing.
+
+When no preview can show the change, because it only appears in another repository or needs a
+package that is not merged or published yet, build a proof of concept that does: a draft pull
+request in the consuming repository carrying the packed build (`npm pack` or `pnpm pack`,
+referenced by file path), its body saying **do not merge** and what replaces the packed files.
+This is the one extra pull request that needs no request from the owner. Link it from the
+Manual test section, and close it or swap in the published version once the change merges.
+
+A change with nothing to try (documentation, tooling) says so in the section, with the command
+that shows it holds.
 
 ## 5. Watch the check gates, then mark it ready
 
@@ -235,7 +262,7 @@ around it. Leave the pull request ready and report what is missing.
 ## Definition of done
 
 Every check gate is green, the description matches what is on the branch, the linked issue
-still describes the work, the abstraction review is filled in (including "nothing
+still describes the work, the Manual test section can be followed as written, the abstraction review is filled in (including "nothing
 generalizable"), the screenshot, the GIF and the preview link are in the body for any
 visible change, and the pull request has been marked ready without being asked. End the
 report with a link to the pull request.
