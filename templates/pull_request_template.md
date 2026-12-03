@@ -27,6 +27,11 @@ Preview route: /
 
 <!-- Output of the abstraction review. "Nothing generalizable" is a valid answer. -->
 
+## Manual test
+
+<!-- A proof of concept the reviewer can try by hand: the full URL or commands, setup, numbered
+     steps, the expected result, and what was not tried. -->
+
 ## Test plan
 
 - [ ] The checks listed under Project facts pass
