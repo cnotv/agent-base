@@ -14,8 +14,8 @@ in that order, before any code:
 1. **The issue.** One that already exists is read, comments included; otherwise it is written
    from the request. If intent, scope or expected behaviour is unclear, ask one focused
    question covering everything missing, wait, and write it from the answer.
-2. **The branch**, off main, named `<type>/<issue-number>-<description>`. A fresh branch every
-   time, never the current one, never reused.
+2. **The branch**, off main, named `<type>/<issue-number>-<description>`. While a pull request
+   from this work is still open, its branch is the one to use (see Working agreements).
 3. **The draft pull request**, opened at the first commit rather than the last, carrying
    `Closes #<issue-number>` and kept current as the work moves.
 
@@ -26,6 +26,10 @@ an exploratory prototype, which still owes them before the pull request is marke
 
 - **Ask before assuming.** If intent, scope or expected behaviour is unclear, ask one focused
   question covering everything missing, and wait.
+- **One open pull request at a time.** While a pull request from this work is open, every further
+  request, fix or follow-up is committed to its branch and goes into that pull request, with the
+  issue updated or another `Closes` line added. Open a new branch or pull request only when the
+  owner asks for one, or allows it after being asked.
 - **One feature, one issue, one pull request.** A feature that ships together is a single issue,
   branch and pull request, however many steps it has: the steps are a checklist in the issue and
   commits in the pull request. Never open a sub-issue or a pull request per step; split only when
@@ -65,6 +69,11 @@ an exploratory prototype, which still owes them before the pull request is marke
   then build the component, composed from the library's primitives, and the pull request says so.
   "Add a UI kit" means adopt a library: propose one that fits the framework, with its Figma kit
   when there is a Figma step, and ask which. Style it through its theme tokens.
+- **No walls of text in an interface.** Explanations, notices and hints sit in a tooltip behind
+  an icon, never as a paragraph in a panel, sidebar, toolbar or form. Secondary sections start
+  folded and show a count on their title.
+- **A popup arrow is coloured the way its body is**: the same background class on an HTML
+  element, never an SVG `fill`, which dark mode extensions recolour differently.
 
 ### Git
 

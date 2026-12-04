@@ -44,6 +44,9 @@ When a request fits two workflows, pick the one whose verification is stricter: 
 
 - If intent, scope or expected behaviour is unclear, ask one focused question covering
   everything missing, and wait. The answer is what the issue is written from.
+- While a pull request from this work is open, new requests go on its branch and into it. A new
+  branch or pull request needs the owner to ask for it or allow it. This holds over every step
+  below that creates one.
 - One feature is one issue, one branch and one pull request. Steps are a checklist in the issue
   and commits in the pull request, never sub-issues or extra pull requests, unless the owner
   asks.

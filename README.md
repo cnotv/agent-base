@@ -41,7 +41,7 @@ Claude Code and Codex, so a procedure improved here improves everywhere.
 | `to-tickets`      | a spec is drafted into vertical-slice tickets the owner approves      |
 | `split`           | approved tickets become sub-issues with blocked-by links and an `Agent:` line |
 | `deploy-cloud`    | deploying to the Hetzner server behind its proxy, or backing up SQLite |
-| `ui`              | control labels, their length, and where longer explanation goes       |
+| `ui`              | control labels, explanations in tooltips, folded sections, popup arrows       |
 | `visual-design-craft` | layout, typography, colour, style direction, illustration, picture books, or a design review |
 | `designo-template` | a template for an artist or designer is wanted in Designo (picture book, zine, card, stationery): routes to the skill Designo's own MCP serves |
 | `review-pr`       | a pull request is reviewed against the standards and its ticket, as one comment with a manual test |

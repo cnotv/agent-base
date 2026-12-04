@@ -58,8 +58,11 @@ git checkout -b <type>/<number>-<slug>
 - `type` is one of `feat`, `fix`, `docs`, `refactor`, `test`, `chore`
 - `slug` is a two or three word kebab-case summary of the issue title
 
-Always a fresh branch from main. Never commit to the current branch, and never reuse an
-existing feature branch. Dashi, the agent dashboard, links sessions, issues and pull requests through
+**While a pull request from this work is open, create no branch**: commit to its branch, add the
+request to its issue or add another `Closes` line to its body, and skip steps 2 and 3. A new
+branch needs the owner to ask for it or allow it.
+
+Otherwise a fresh branch from main, never a branch whose pull request has merged or closed. Dashi, the agent dashboard, links sessions, issues and pull requests through
 this name, so a branch that breaks the pattern disappears from the board.
 
 If the session runs in an environment that assigns its own branch, say so in one line and
