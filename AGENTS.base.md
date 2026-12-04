@@ -65,6 +65,11 @@ an exploratory prototype, which still owes them before the pull request is marke
   then build the component, composed from the library's primitives, and the pull request says so.
   "Add a UI kit" means adopt a library: propose one that fits the framework, with its Figma kit
   when there is a Figma step, and ask which. Style it through its theme tokens.
+- **No walls of text in an interface.** Explanations, notices and hints sit in a tooltip behind
+  an icon, never as a paragraph in a panel, sidebar, toolbar or form. Secondary sections start
+  folded and show a count on their title.
+- **A popup arrow is coloured the way its body is**: the same background class on an HTML
+  element, never an SVG `fill`, which dark mode extensions recolour differently.
 
 ### Git
 
