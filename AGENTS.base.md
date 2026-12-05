@@ -46,6 +46,10 @@ an exploratory prototype, which still owes them before the pull request is marke
   sessions refuse GraphQL, which most `gh issue` and `gh pr` commands use. Read the repository
   with `gh api repos/<owner>/<repo>` first; when it answers, use REST through `gh api` (the
   `github-api` skill) and still open the issue, branch and draft pull request.
+- **No legal checks until asked.** Most projects are proofs of concept. Never check legal or
+  compliance requirements (Impressum, privacy policy, cookie consent, accessibility law, rights
+  to images, text or trademarks), add legal pages or footer links, or report them as missing,
+  until the owner asks. This does not relax security.
 - **Prefer a debugger over logging.** When a fix has failed twice, add logging at the relevant
   paths to see the real runtime values before trying again.
 
