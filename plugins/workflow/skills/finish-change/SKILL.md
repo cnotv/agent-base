@@ -50,6 +50,9 @@ Then the lines that hold everywhere:
 - **Changed a public API** — the reference docs match the new exports.
 - **Changed a file a guide documents** — the guide's snippets, option names and paths still
   match.
+- **Added a package or an app** — it has a page in the repository's docs: what it does, how it
+  works, the libraries it uses, how to use it on its own, where it is used and its known limits.
+  A row in an architecture table is the index, not the page.
 - **Non-obvious finding along the way** — run `journey-doc`.
 - **Visible change** — `verify` was run and the result looked at.
 - **Security-sensitive change** — the diff touches authentication, sessions, input handling,
