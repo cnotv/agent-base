@@ -117,5 +117,7 @@ as a GIF, because a GIF renders inline from a link and an MP4 shows as a bare on
 - [ ] The repository's own done-checklist under Project facts is walked
 - [ ] The issue and the pull request still describe the work accurately
 - [ ] Every artifact the issue named exists
+- [ ] Every bug fix, complexity met along the way and piece of new research has a journey doc
+      in the same change, and the docs home matches every behaviour and name the change touched
 - [ ] The pull request is marked ready for review, without waiting to be asked, once everything
       above holds and every check gate on its head is green

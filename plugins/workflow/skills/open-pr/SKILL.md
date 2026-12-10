@@ -52,7 +52,7 @@ Before the PR is marked ready, ask what should outlive the work, and route each 
 | A mistake a machine could have caught                   | a lint rule, a git hook, or a test                      |
 | A constraint that will bite anyone working in this area | the repository's scoped rules (see Project facts)       |
 | A procedure now performed for the second time           | a skill — in agent-base if it is not repository-specific |
-| Hard-won context explaining why                         | a journey doc                                           |
+| A bug fix, a complexity met, new research or a why      | a journey doc, always (`journey-doc`)                   |
 | Nothing generalizable                                   | say so explicitly                                       |
 
 ## 3. Open it

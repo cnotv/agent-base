@@ -53,7 +53,13 @@ Then the lines that hold everywhere:
 - **Added a package or an app** — it has a page in the repository's docs: what it does, how it
   works, the libraries it uses, how to use it on its own, where it is used and its known limits.
   A row in an architecture table is the index, not the page.
-- **Non-obvious finding along the way** — run `journey-doc`.
+- **Docs sweep**: in the same step as the code search for callers, search the Docs home named
+  in Project facts for every behaviour and exported name the change touches, and fix what is now
+  wrong or missing: guides, architecture pages, package pages.
+- **Journey doc**: required, not a judgement call. Every bug fix, every complexity hit along
+  the way (a wrong turn, a second attempt, a silent fallback, a doc that claimed something
+  false) and every piece of new research gets a journey doc in this same change, before the
+  pull request is marked ready: run `journey-doc`. A small finding extends an existing page.
 - **Visible change** — `verify` was run and the result looked at.
 - **Security-sensitive change** — the diff touches authentication, sessions, input handling,
   file or network access, secrets, dependencies, CI workflows or containers: `security-audit`
