@@ -22,7 +22,7 @@ Claude Code and Codex, so a procedure improved here improves everywhere.
 | `open-pr`         | at the first commit, and again when validated                         |
 | `verify`          | confirming a change works or looks right in the running app           |
 | `finish-change`   | before claiming work is complete                                      |
-| `journey-doc`     | a finding is worth recording                                          |
+| `journey-doc`     | every bug fix, complexity met or research finding                     |
 | `security-audit`  | a security question, an alert, or a change to auth, input, deps or CI |
 | `texture`         | UV mapping, texture painting, PBR maps, baking, or atlasing           |
 | `rigging`         | skeletons, skinning, weight painting, constraints, or IK/FK setups    |

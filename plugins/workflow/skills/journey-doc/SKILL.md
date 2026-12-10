@@ -1,11 +1,12 @@
 ---
 name: journey-doc
 description: >-
-  Use when a fix took more than one attempt, the root cause turned out to be in a library or
-  framework rather than our own code, a constraint is invisible from reading the codebase, or
-  a design decision came with hard-won context — and use when asked to "write it up",
-  "document the why", "add a journey doc", or record a finding, lesson, quirk or gotcha.
-  Covers deciding whether a doc is warranted, where it goes, and the prose-and-diagram style.
+  Use when a change fixes a bug, meets a complexity along the way (a wrong turn, a second
+  attempt, a silent fallback, a doc that claimed something false) or brings new research, before
+  the pull request is marked ready; it is required, not optional. Also when a design decision
+  came with hard-won context, and when asked to "write it up", "document the why", "add a
+  journey doc", or record a finding, lesson, quirk or gotcha. Covers when a doc is required,
+  where it goes, and the prose-and-diagram style.
   Not for API reference.
 ---
 
@@ -15,18 +16,19 @@ A journey doc captures the _why_. The code is already in the repository; this is
 reasoning the code cannot show. The test of a good one: it answers "what would have saved me
 an hour if I had read it first?"
 
-## Is one warranted?
+## When one is required
 
-Write one when any of these is true:
+Always, in the same change, for each of these:
 
-- The fix required more than one attempt
-- The root cause was in a library or framework, not in our own code
-- A constraint is invisible in the codebase — something that must be done, where nothing in
-  the code says so
-- The same mistake is plausible for anyone who touches this area later
+- **A bug fix.** What broke, why it was not caught, and the model that explains it.
+- **A complexity met along the way.** A wrong turn, a second attempt, a silent fallback, a
+  root cause in a library or framework, a doc that claimed something false, or a constraint
+  nothing in the code states.
+- **New research.** A question answered, a comparison made, an option ruled out.
 
-If none hold, do not write one. A doc recording something obvious costs more to read than it
-saves.
+This is not a judgement call: the change is not ready for review without it. What stays a
+judgement is the size. A small finding is a section or a paragraph added to an existing page;
+only a topic with no page of its own starts a new one.
 
 ## Where it goes
 

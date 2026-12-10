@@ -20,7 +20,7 @@ ports and paths every skill below relies on.
 
 | Workflow   | Use when                                                         | Steps                                                                                           |
 | ---------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `research` | A question, a comparison, "how does X work", nothing to change   | Answer in chat. No issue, no branch. Offer a journey doc only if the finding is non-obvious.    |
+| `research` | A question, a comparison, "how does X work", nothing to change   | Answer in chat. A new finding then goes into a journey doc through the `docs` workflow.         |
 | `feature`  | New behaviour or a new capability                                | `start-issue` -> tests -> implement -> `verify` -> `finish-change` -> `open-pr`                 |
 | `fix`      | Something is broken                                              | `start-issue` -> reproduce -> failing test -> fix -> `verify` -> `finish-change` -> `open-pr`   |
 | `refactor` | Same behaviour, better structure                                 | `start-issue` -> confirm tests cover it -> refactor -> `finish-change` -> `open-pr`             |
