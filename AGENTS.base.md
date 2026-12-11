@@ -52,6 +52,11 @@ an exploratory prototype, which still owes them before the pull request is marke
   until the owner asks. This does not relax security.
 - **Prefer a debugger over logging.** When a fix has failed twice, add logging at the relevant
   paths to see the real runtime values before trying again.
+- **Download videos with yt-dlp.** A video, its audio or its subtitles from YouTube or another
+  video site comes through yt-dlp: the yt-dlp MCP server when it is connected, the `yt-dlp`
+  CLI otherwise. A 403 on download means yt-dlp is out of date; update it before trying
+  anything else. Where downloads are kept is the machine's own choice, set in its own
+  instructions, never in a repository.
 
 ### Code
 
