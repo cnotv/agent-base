@@ -38,6 +38,11 @@ of scanner output is not an audit; a finding without an attack scenario is a gue
 
 Say the mode in one line before starting.
 
+A `full` audit reads every Dockerfile, compose file, proxy configuration and deploy workflow,
+even when nothing in them changed. A `change` audit never sees them unless the diff touches
+them, so a deployment mistake that was merged long ago stays invisible until someone runs
+`full`; say so in the report when `change` mode left them out.
+
 ## 2. Map the attack surface
 
 Before reading code line by line, write down, briefly:
