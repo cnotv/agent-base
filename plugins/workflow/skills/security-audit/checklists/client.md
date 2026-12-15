@@ -38,6 +38,10 @@ Each line is a question to answer with a location in the code, not a yes from me
   scripts where the framework allows it, and with `frame-ancestors` (or `X-Frame-Options`)
   to stop clickjacking.
 - **Third-party scripts** from a CDN carry Subresource Integrity, or are bundled.
+- **Source maps** are not served publicly unless that is a decision: a bundler setting such as
+  `build.sourcemap: true` ships a `.map` file beside every script, which hands out the
+  original source, comments and internal paths. If an error tracker needs them, upload them
+  at build time and delete the `.map` files from what is deployed.
 - **Prototype pollution**: deep-merging parsed JSON or query strings into objects rejects
   `__proto__`, `constructor` and `prototype` keys.
 

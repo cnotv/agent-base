@@ -3,6 +3,29 @@
 Each line is a question to answer with a location in the code or config, not a yes from
 memory. Reference implementation: cnotv/generative-art#432.
 
+## Serving the build from a container
+
+Applies when the site is not on a static host but in a container the team runs. See
+`ci-and-infra.md` for why the runtime must not be a dev or preview server.
+
+- **Check**: find what the image's `CMD` starts and what the `package.json` script it calls
+  runs. A bundler command (`vite`, `vite preview`) is a finding.
+- **Fix**: build in one stage and copy the output into a small static server image (a
+  multi-stage Dockerfile ending in Caddy or nginx), listening on one port.
+- **What the preview server did without being told**, to configure on the replacement and
+  compare before and after (`curl -sI` on a real route, a deep link, a missing path and a
+  missing asset):
+  - the fallback for deep links on a single page app, and a real 404 for paths that are not
+    routes (see the next section);
+  - compression, and long `Cache-Control: immutable` on hashed asset files only, never on the
+    HTML;
+  - the `Content-Type` of every asset, including `.wasm`, models and fonts;
+  - how pre-rendered route files are found (`/route/index.html` or `/route.html`).
+- **Add** `X-Content-Type-Options: nosniff` and a `Referrer-Policy`; add `frame-ancestors` or
+  `X-Frame-Options` unless the pages are meant to be embedded.
+- **Verify** on the running image before merging, then request the published ports from
+  outside after the deploy.
+
 ## Unknown paths must not look like pages
 
 - **Symptom**: analytics lists many one-off paths with small, equal counts, often company
