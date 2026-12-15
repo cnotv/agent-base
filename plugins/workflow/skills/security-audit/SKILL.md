@@ -65,6 +65,7 @@ Before reading code line by line, write down, briefly:
   | AI agents and LLM features | `checklists/agents-and-llm.md`         |
   | Devices, MQTT, firmware    | `checklists/iot.md`                    |
   | Static or SPA site hosting | `checklists/static-and-spa-hosting.md` |
+  | Vite build or dev server   | `checklists/vite.md`                   |
 
 If the repository's Project facts has a **Security** line pointing at a threat model, start
 from it and update it when the map changes.
