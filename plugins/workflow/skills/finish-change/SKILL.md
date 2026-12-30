@@ -47,6 +47,12 @@ invisible when missing.
 
 Then the lines that hold everywhere:
 
+- **Every requirement covered** — re-read the request, and the issue, line by line against the
+  diff. Each requirement it states or implies, and each option, provider, platform or variant it
+  lists, has its own test and is described in the repository's docs (the getting-started page or
+  a guide it links to). Where a live service is needed, test against a mock or an in-memory
+  fake, and say plainly what was not run against the real thing. Building only the first of
+  several listed options is not done, however well it is tested.
 - **Changed a public API** — the reference docs match the new exports.
 - **Changed a file a guide documents** — the guide's snippets, option names and paths still
   match.
