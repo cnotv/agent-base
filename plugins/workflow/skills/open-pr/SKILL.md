@@ -83,7 +83,9 @@ grep -nE "$pattern" <body-file>
 ```
 
 Re-read the body after creating the pull request too: a GitHub connector can append a footer
-with the session link on its own. Edit it out at once.
+with the session link on its own. Edit it out at once. In Claude Code the plugin's
+`block-session-links` hook refuses a write that carries a session or project link or a
+"Requested by" line; remove the line and run it again, never work around the hook.
 
 **Open with In short**: three to five bullets for a reader who reads nothing else — what
 changed, why it matters, the one core idea, how to see it. Then write only what the diff
