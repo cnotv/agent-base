@@ -115,7 +115,7 @@ jobs:
     if: vars.<APP>_DOMAIN != ''
     runs-on: ubuntu-latest
     env:
-      DEPLOY_DIRECTORY: ${{ vars.DEPLOY_DIRECTORY || '<app>' }}
+      DEPLOY_DIRECTORY: ${{ secrets.DEPLOY_DIRECTORY || '<app>' }}
     steps:
       - uses: actions/checkout@<sha> # <tag>
         with:
@@ -146,10 +146,10 @@ jobs:
         uses: appleboy/scp-action@ff85246acaad7bdce478db94a363cd2bf7c90345 # v1.0.0
         with:
           rm: true
-          host: ${{ secrets.HETZNER_HOST }}
-          username: ${{ secrets.HETZNER_USERNAME }}
-          key: ${{ secrets.HETZNER_SSH_KEY }}
-          port: ${{ secrets.HETZNER_PORT || '22' }}
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USERNAME }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          port: ${{ secrets.DEPLOY_PORT || '22' }}
           source: .env,Dockerfile,.dockerignore,docker-compose.cloud.yml,<the paths the build reads>
           target: ${{ env.DEPLOY_DIRECTORY }}
 
@@ -158,10 +158,10 @@ jobs:
       - name: Start the new version
         uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
         with:
-          host: ${{ secrets.HETZNER_HOST }}
-          username: ${{ secrets.HETZNER_USERNAME }}
-          key: ${{ secrets.HETZNER_SSH_KEY }}
-          port: ${{ secrets.HETZNER_PORT || '22' }}
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USERNAME }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          port: ${{ secrets.DEPLOY_PORT || '22' }}
           envs: DEPLOY_DIRECTORY
           script: |
             set -eu
@@ -275,12 +275,14 @@ every value either given by the owner or left as a placeholder.
 3. **The proxy entry**: the domain forwards to `<publish address>:<port>`, with a certificate
    and the `Host` header passed through. If the proxy runs in Docker, set
    `<APP>_PUBLISH_ADDRESS` to the bridge address (see the compose rules above).
-4. **Repository secrets** (Settings, Secrets and variables, Actions): `HETZNER_HOST` (the
-   server's address), `HETZNER_USERNAME` (the SSH user, who can run `docker`),
-   `HETZNER_SSH_KEY` (a private key that user accepts), `HETZNER_PORT` (optional, defaults to
-   22), plus every app secret the workflow writes into `.env`.
-5. **Repository variables**: `<APP>_PUBLISH_PORT`, optionally `<APP>_PUBLISH_ADDRESS` and
-   `DEPLOY_DIRECTORY`, and last of all `<APP>_DOMAIN`, because setting it is what switches the
+4. **Repository secrets** (Settings, Secrets and variables, Actions): `DEPLOY_HOST` (the
+   server's address), `DEPLOY_USERNAME` (the SSH user, who can run `docker`),
+   `DEPLOY_SSH_KEY` (a private key that user accepts), `DEPLOY_PORT` (optional, defaults to
+   22) and `DEPLOY_DIRECTORY`, plus every app secret the workflow writes into `.env`. Never name
+   a server secret differently: every project uses the list in
+   [gateway's `secrets.sh`](https://github.com/cnotv/gateway#secrets), which sets them in one go.
+5. **Repository variables**: `<APP>_PUBLISH_PORT`, optionally `<APP>_PUBLISH_ADDRESS`,
+   and last of all `<APP>_DOMAIN`, because setting it is what switches the
    job on. Set before the DNS and the proxy exist, the first deploy fails its smoke test.
 6. **An off-server copy of the backups**, if the app has the backup service.
 
