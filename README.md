@@ -41,7 +41,7 @@ Claude Code and Codex, so a procedure improved here improves everywhere.
 | `to-spec`         | a grilled plan becomes the spec in the epic's body                    |
 | `to-tickets`      | a spec is drafted into vertical-slice tickets the owner approves      |
 | `split`           | approved tickets become sub-issues with blocked-by links and an `Agent:` line |
-| `deploy-cloud`    | deploying to the Hetzner server behind its proxy, or backing up SQLite |
+| `deploy-cloud`    | deploying or previewing through cnotv/gateway, or backing up SQLite    |
 | `ui`              | control labels, explanations in tooltips, folded sections, popup arrows       |
 | `visual-design-craft` | layout, typography, colour, style direction, illustration, picture books, or a design review |
 | `designo-template` | a template for an artist or designer is wanted in Designo (picture book, zine, card, stationery): routes to the skill Designo's own MCP serves |
